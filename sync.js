@@ -16,7 +16,7 @@ const db={doc:p=>({set:async v=>write(p,structuredClone(v)),delete:async()=>writ
 const b64=s=>{const b=new TextEncoder().encode(s);let o='';for(let i=0;i<b.length;i+=8192)o+=String.fromCharCode(...b.subarray(i,i+8192));return btoa(o)};
 const un64=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,'')),c=>c.charCodeAt(0)));
 const base=()=>`${C.api}/repos/${C.owner}/${C.repo}`;
-const call=(u,o={},t=token)=>fetch(u,{cache:'no-store',...o,headers:{Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28',Authorization:'Bearer '+t,...o.headers}});
+const call=(u,o={},t=token)=>fetch(u,{cache:'no-store',...o,headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+t,...o.headers}});
 const pack=d=>'{"v":1,"docs":{\n'+Object.keys(d).sort().map(k=>JSON.stringify(k)+':'+JSON.stringify(d[k])).join(',\n')+'\n}}\n';
 async function read(){const u=base()+'/contents/'+C.path,r=await call(u);if(r.status==404)return{docs:{}};if(!r.ok)throw r;const j=await r.json();
  const txt=j.encoding=='base64'&&j.content?un64(j.content):await(await call(u,{headers:{Accept:'application/vnd.github.raw+json'}})).text();
