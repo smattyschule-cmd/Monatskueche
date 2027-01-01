@@ -1,0 +1,5 @@
+/* Hält die App ohne Internet bereit. Neue Fassungen werden beim nächsten Öffnen mit Internet geladen */
+const V='mk-d3d57b94be',F=["./", "app.js", "fonts/figtree-latin-400-normal.woff2", "fonts/figtree-latin-500-normal.woff2", "fonts/figtree-latin-600-normal.woff2", "fonts/figtree-latin-700-normal.woff2", "fonts/gabarito-latin-600-normal.woff2", "fonts/gabarito-latin-700-normal.woff2", "icon-180.png", "icon-192.png", "icon-512.png", "kamera.js", "manifest.webmanifest", "sync.js", "vendor/jsQR.js", "vendor/jspdf.js", "vendor/qrcode.js"];
+addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(F.map(f=>new Request(f,{cache:'reload'})))).then(()=>skipWaiting())));
+addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('mk-')&&x!=V).map(x=>caches.delete(x)))).then(()=>clients.claim())));
+addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!='GET'||u.origin!=location.origin)return;e.respondWith(caches.open(V).then(async c=>await c.match(e.request.mode=='navigate'?'./':e.request,{ignoreSearch:true})||fetch(e.request)))});
